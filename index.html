@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>7 Ekümenik Konsil Atlası — İnanç ve Tarih Yolculuğu</title>
+<style>
+  :root {
+    --bg-deep: #140c18;
+    --bg-purple: #221329;
+    --bg-card: #2c1934;
+    --imperial-crimson: #7a1c32;
+    --gold: #d9a74a;
+    --gold-light: #f3d58d;
+    --parchment: #f6eedc;
+    --parchment-dark: #e6d7b9;
+    --ink: #231820;
+    --teal: #248277;
+    --danger: #c43c35;
+    --text-light: #f7f1e5;
+    --text-muted: #cbb9c9;
+    --border-gold: rgba(217, 167, 74, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    background: radial-gradient(circle at top, #2c1736 0%, #0f0912 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1060px;
+    height: 94vh;
+    max-height: 860px;
+    background: var(--bg-purple);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 22px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ÜST BAR */
+  .app-header {
+    background: linear-gradient(90deg, #180d1e 0%, #2b1329 50%, #180d1e 100%);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chi-rho-emblem {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f3d58d 0%, #b88228 100%);
+    color: #23111c;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 0 14px rgba(217, 167, 74, 0.45);
+    border: 1px solid #fff2cc;
+  }
+
+  .brand-title {
+    font-size: 16.5px;
+    font-weight: bold;
+    color: var(--gold-light);
+    letter-spacing: 0.3px;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(20, 11, 24, 0.85);
+    border: 1px solid var(--border-gold);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .stat-pill strong {
+    color: var(--gold-light);
+  }
+
+  .lives-hearts {
+    color: #ff6b6b;
+    letter-spacing: 2px;
+    font-size: 13px;
+  }
+
+  /* HAMBURGER MENÜ BUTONU (SAĞ ÜST 3 ÇİZGİ) */
+  .hamburger-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--imperial-crimson);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .hamburger-btn:hover {
+    background: #96233e;
+    transform: scale(1.04);
+  }
+
+  .hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold-light);
+    border-radius: 2px;
+  }
+
+  /* SAĞ ÜST MENÜ AÇILIR PANELİ */
+  .menu-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 5, 14, 0.72);
+    display: none;
+    justify-content: flex-end;
+    z-index: 50;
+  }
+
+  .menu-overlay.open {
+    display: flex;
+  }
+
+  .menu-drawer {
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    background: #1b0f22;
+    border-left: 1.5px solid var(--gold);
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-gold);
+    padding-bottom: 12px;
+  }
+
+  .menu-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .menu-tab-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    color: var(--text-light);
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .menu-tab-btn.active {
+    background: var(--gold);
+    color: #1c1018;
+  }
+
+  .menu-content-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 15px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  /* ANA GÖVDE */
+  .app-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  /* HARİTA KONTEYNERİ */
+  .map-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .sacred-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--gold-light);
+    background: rgba(122, 28, 50, 0.35);
+    border: 1px solid var(--border-gold);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+
+  .map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 470px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--border-gold);
+    background: #0d1d2e;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .map-wrapper.unified-finale {
+    border-color: #f3d58d;
+    box-shadow: 0 0 32px rgba(217, 167, 74, 0.45), inset 0 0 50px rgba(217, 167, 74, 0.2);
+  }
+
+  .geo-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ŞEHİR / KONSİL DÜĞÜMLERİ */
+  .council-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    z-index: 6;
+    transition: transform 0.22s ease;
+  }
+
+  .council-node:hover:not(.locked) {
+    transform: translate(-50%, -56%) scale(1.07);
+  }
+
+  .node-medallion {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    position: relative;
+  }
+
+  .council-node.unlocked .node-medallion {
+    background: radial-gradient(circle, #f3d58d 0%, #b87e24 100%);
+    color: #211019;
+    border-color: #fff;
+    animation: haloPulse 2.2s infinite;
+  }
+
+  .council-node.completed .node-medallion {
+    background: radial-gradient(circle, #38a89d 0%, #195e57 100%);
+    color: #fff;
+    border-color: #b8f5ee;
+  }
+
+  .council-node.locked .node-medallion {
+    background: rgba(24, 18, 32, 0.88);
+    color: #7d6d85;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .node-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .node-num {
+    font-size: 10px;
+    font-weight: 800;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .node-label {
+    background: rgba(18, 10, 24, 0.92);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .node-year {
+    font-size: 9.5px;
+    background: rgba(122, 28, 50, 0.9);
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  @keyframes haloPulse {
+    0% { box-shadow: 0 0 0 0 rgba(243, 213, 141, 0.65); }
+    70% { box-shadow: 0 0 0 14px rgba(243, 213, 141, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 213, 141, 0); }
+  }
+
+  /* FİNAL BİRLEŞİK HARİTA BANNERI */
+  .finale-ribbon {
+    margin-top: 12px;
+    background: linear-gradient(135deg, rgba(122, 28, 50, 0.85), rgba(36, 130, 119, 0.75));
+    border: 1.5px solid var(--gold-light);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* DURAK KARTLARI ALT ŞERİT */
+  .stops-strip {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .strip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 11px;
+    padding: 9px 11px;
+    color: var(--text-light);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .strip-card.locked {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .strip-card.completed {
+    border-color: #38a89d;
+  }
+
+  /* PARŞÖMEN OKUMA & SORU ÇEKMECESİ */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 4, 13, 0.75);
+    display: none;
+    justify-content: flex-end;
+    z-index: 40;
+  }
+
+  .drawer-backdrop.open {
+    display: flex;
+  }
+
+  .parchment-drawer {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    background: var(--parchment);
+    color: var(--ink);
+    padding: 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .city-hero {
+    background: linear-gradient(135deg, #2a1428 0%, #5c192d 100%);
+    color: var(--gold-light);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--gold);
+  }
+
+  .city-emblem-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: rgba(243, 213, 141, 0.14);
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+
+  .long-article {
+    background: #fffcf4;
+    border: 1px solid rgba(35, 24, 32, 0.16);
+    border-left: 4px solid var(--imperial-crimson);
+    border-radius: 12px;
+    padding: 16px;
+    line-height: 1.72;
+    font-size: 14.5px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .long-article h4 {
+    color: var(--imperial-crimson);
+    margin-bottom: 6px;
+    margin-top: 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .long-article h4:first-child {
+    margin-top: 0;
+  }
+
+  .long-article p + p {
+    margin-top: 10px;
+  }
+
+  .quiz-box {
+    background: #fffcf4;
+    border: 1.5px solid rgba(122, 28, 50, 0.35);
+    border-radius: 14px;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .quiz-progress {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--imperial-crimson);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--parchment);
+    border: 1px solid rgba(35, 24, 32, 0.25);
+    color: var(--ink);
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    line-height: 1.45;
+    transition: all 0.18s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #e9d9b8;
+    border-color: var(--imperial-crimson);
+  }
+
+  .opt-btn.correct {
+    background: #d2f0eb;
+    border-color: #1c756a;
+    font-weight: 700;
+  }
+
+  .opt-btn.wrong {
+    background: #fad7d4;
+    border-color: #b8322a;
+  }
+
+  .btn-action {
+    background: var(--imperial-crimson);
+    color: #fff;
+    border: 1px solid var(--gold);
+    padding: 12px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .btn-action:hover {
+    background: #96233e;
+  }
+
+  .btn-secondary {
+    background: #3d313a;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  /* DETAYLI NOTLAR SEKMESİ */
+  .detail-note-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+
+  .detail-note-card h3 {
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .detail-note-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+
+  .meta-tag {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* ALT NAVİGASYON */
+  .app-nav {
+    background: #140b18;
+    border-top: 1px solid var(--border-gold);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 12px;
+    gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-btn.active {
+    background: rgba(217, 167, 74, 0.2);
+    color: var(--gold-light);
+    border: 1px solid rgba(217, 167, 74, 0.35);
+  }
+
+  @media (max-width: 640px) {
+    .app-shell {
+      height: 97vh;
+      border-radius: 14px;
+    }
+    .map-wrapper {
+      height: 390px;
+    }
+    .node-medallion {
+      width: 38px;
+      height: 38px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ÜST BAR -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="chi-rho-emblem" title="Chi-Rho Sembolü">☧</div>
+      <div>
+        <div class="brand-title">7 Ekümenik Konsil Atlası</div>
+        <div class="brand-sub">Α • Ω • Hristiyanlık Tarihi ve Konsiller Yolculuğu</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="stat-pill">Seviye: <strong id="ui-level">1 / 7</strong></div>
+      <div class="stat-pill">Puan: <strong id="ui-xp">0</strong></div>
+      <div class="stat-pill">Hak: <span class="lives-hearts" id="ui-lives">♥♥♥</span></div>
+      <button class="hamburger-btn" onclick="toggleMenu(true)" aria-label="Menüyü Aç" title="Menü">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK -->
+  <main class="app-body">
+    <!-- 1. HARİTA SEKMESİ -->
+    <section id="view-map" class="view active">
+      <div class="map-top-bar">
+        <div class="sacred-banner">
+          <span>✝</span>
+          <span id="map-status-text">Günümüz Türkiye (Anadolu &amp; Marmara) coğrafyası üzerinde açık konsil merkezine dokunun.</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);">
+          Semboller: <strong>☧</strong> Labarum • <strong>𓆟</strong> Ichthys • <strong>ΑΩ</strong> Alfa-Omega
+        </div>
+      </div>
+
+      <div class="map-wrapper" id="map-wrapper">
+        <!-- GÜNÜMÜZ ANADOLU / MARMARA / EGE / DOĞU AKDENİZ COĞRAFYA HARİTASI (SVG) -->
+        <svg class="geo-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1f33" />
+              <stop offset="100%" stop-color="#122d47" />
+            </linearGradient>
+            <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b2c25" />
+              <stop offset="100%" stop-color="#291f1d" />
+            </linearGradient>
+          </defs>
+
+          <!-- Deniz Arka Planı (Karadeniz, Marmara, Ege, Akdeniz) -->
+          <rect width="1000" height="500" fill="url(#seaGrad)" />
+
+          <!-- Koordinat Enlem-Boylam Çizgileri -->
+          <g stroke="rgba(217,167,74,0.12)" stroke-width="1" stroke-dasharray="4 6">
+            <line x1="0" y1="100" x2="1000" y2="100" />
+            <line x1="0" y1="200" x2="1000" y2="200" />
+            <line x1="0" y1="300" x2="1000" y2="300" />
+            <line x1="0" y1="400" x2="1000" y2="400" />
+            <line x1="200" y1="0" x2="200" y2="500" />
+            <line x1="400" y1="0" x2="400" y2="500" />
+            <line x1="600" y1="0" x2="600" y2="500" />
+            <line x1="800" y1="0" x2="800" y2="500" />
+          </g>
+
+          <!-- Trakya ve Balkan Kıyıları -->
+          <path d="M 0,40 L 250,40 L 295,125 L 255,155 L 185,175 L 140,220 L 0,240 Z"
+                fill="url(#landGrad)" stroke="#d9a74a" stroke-opacity="0.4" stroke-width="1.5" />
+
+          <!-- Anadolu Yarımadası (Günümüz Türkiye Sınır Hatları) -->
+          <path d="M 315,135 L 430,115 L 620,95 L 880,105 L 950,180 L 920,340 L 730,375 L 685,435 L 650,395 L 520,390 L 340,395 L 235,365 L 210,295 L 230,220 L 270,170 Z"
+                fill="url(#landGrad)" stroke="#d9a74a" stroke-opacity="0.55" stroke-width="2" />
+
+          <!-- Kıbrıs Adası -->
+          <path d="M 565,435 L 615,425 L 600,445 L 560,448 Z"
+                fill="url(#landGrad)" stroke="#d9a74a" stroke-opacity="0.45" stroke-width="1.2" />
+
+          <!-- Deniz İsimleri (Günümüz Coğrafyası) -->
+          <text x="530" y="58" fill="rgba(180,215,245,0.42)" font-size="14" letter-spacing="4" font-family="sans-serif">KARADENİZ</text>
+          <text x="242" y="152" fill="rgba(180,215,245,0.5)" font-size="10" font-family="sans-serif">MARMARA</text>
+          <text x="125" y="310" fill="rgba(180,215,245,0.42)" font-size="14" letter-spacing="3" font-family="sans-serif">EGE DENİZİ</text>
+          <text x="410" y="468" fill="rgba(180,215,245,0.42)" font-size="14" letter-spacing="5" font-family="sans-serif">AKDENİZ</text>
+          <text x="560" y="255" fill="rgba(243,213,141,0.22)" font-size="18" letter-spacing="6" font-family="serif">TÜRKİYE / ANADOLU</text>
+
+          <!-- Rota Bağlantı Çizgileri -->
+          <g id="svg-routes"></g>
+        </svg>
+
+        <!-- 7 Konsil Düğüm Katmanı -->
+        <div id="map-nodes-layer"></div>
+      </div>
+
+      <!-- 7. SEVİYE TAMAMLANDIĞINDA AÇILAN BÜTÜNLEŞİK HARİTA KUTUSU -->
+      <div id="finale-box"></div>
+
+      <!-- HIZLI ERİŞİM ŞERİDİ -->
+      <div class="stops-strip" id="stops-strip"></div>
+    </section>
+
+    <!-- 2. DETAYLI NOTLAR SEKMESİ -->
+    <section id="view-notes" class="view">
+      <h2 style="color:var(--gold-light);margin-bottom:6px;">Detaylı Konsil &amp; Teoloji Notları</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;font-family:sans-serif;">
+        Prof. Dr. Mehmet Aydın'ın <em>Hristiyan Genel Konsilleri ve II. Vatikan Konsili</em> eseri çerçevesinde her konsilin tarihi, toplanma nedeni, temel tartışmaları ve kararları.
+      </p>
+      <div id="detailed-notes-list"></div>
+    </section>
+
+    <!-- 3. KARNE & ÖZET SEKMESİ -->
+    <section id="view-report" class="view">
+      <h2 style="color:var(--gold-light);margin-bottom:6px;">Yolculuk Karnesi ve Konsil Bütünü</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;font-family:sans-serif;">
+        Tamamlanan konsil seviyeleri, kazanılan mühürler ve akademik özet metni.
+      </p>
+      <div class="detail-note-card" id="report-card"></div>
+    </section>
+  </main>
+
+  <!-- ALT SEKME ÇUBUĞU -->
+  <nav class="app-nav">
+    <button class="nav-btn active" id="tab-map" onclick="switchTab('map')">✝ Konsil Haritası</button>
+    <button class="nav-btn" id="tab-notes" onclick="switchTab('notes')">📜 Detaylı Notlar (<span id="ui-notes-num">0</span>/7)</button>
+    <button class="nav-btn" id="tab-report" onclick="switchTab('report')">☧ Yolculuk Karnesi</button>
+  </nav>
+
+  <!-- SAĞ ÜST HAMBURGER MENÜ PANELİ -->
+  <div class="menu-overlay" id="menu-overlay" onclick="if(event.target.id==='menu-overlay') toggleMenu(false)">
+    <div class="menu-drawer">
+      <div class="menu-header">
+        <div>
+          <div style="color:var(--gold-light);font-weight:bold;font-size:16px;">☧ Konsiller Rehberi</div>
+          <div style="font-size:11.5px;color:var(--text-muted);font-family:sans-serif;">Haritalar, İçerikler, Bilgi &amp; İletişim</div>
+        </div>
+        <button class="btn-secondary" onclick="toggleMenu(false)">✕ Kapat</button>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="menu-tab-btn active" id="mbtn-maps" onclick="setMenuSection('maps')">🗺️ Konsil Haritaları</button>
+        <button class="menu-tab-btn" id="mbtn-councils" onclick="setMenuSection('councils')">📜 7 Konsil İçeriği</button>
+        <button class="menu-tab-btn" id="mbtn-info" onclick="setMenuSection('info')">ℹ️ Bilgi &amp; Kaynak</button>
+        <button class="menu-tab-btn" id="mbtn-contact" onclick="setMenuSection('contact')">✉️ İletişim</button>
+      </div>
+
+      <div id="menu-section-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- KONSİL OKUMA & 3 SORULUK SEVİYE ÇEKMECESİ -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="if(event.target.id==='drawer-backdrop') closeDrawer()">
+  <div class="parchment-drawer" id="parchment-drawer"></div>
+</div>
+
+<script>
+// 7 EKÜMENİK KONSİL VERİ SETİ (Prof. Dr. Mehmet Aydın'ın tasnifi esas alınarak)
+const COUNCILS = [
+  {
+    id: 1,
+    name: "I. İznik Konsili",
+    modernCity: "İznik / Bursa (Türkiye)",
+    year: "MS 325",
+    emperor: "İmparator I. Konstantin",
+    icon: "🏛️",
+    seal: "☧",
+    x: 34, y: 36,
+    overview: "Hristiyanlık tarihinin ilk genel (ekümenik) konsilidir. Roma İmparatoru I. Konstantin'in çağrısıyla toplanmış, Kilise içindeki teolojik bölünmeleri ve takvim ihtilaflarını çözüme kavuşturmayı amaçlamıştır.",
+    longText: [
+      {
+        heading: "Tarihî Arka Plan ve Toplanma Nedeni",
+        paragraphs: [
+          "313 Milano Fermanı ile Hristiyanlığın Roma İmparatorluğu sınırları içinde serbest bırakılmasının ardından Kilise, dış baskılardan kurtulmuş ancak bu kez kendi içindeki derin itikadi tartışmalarla karşı karşıya kalmıştır. İskenderiyeli rahip Arius, Oğul'un (İsa Mesih'in) Baba Tanrı tarafından sonradan yaratıldığını, dolayısıyla Baba ile aynı ezeli öze sahip olmadığını ileri sürmüştür. Bu görüş Doğu kiliselerinde büyük bir sarsıntıya yol açmıştır.",
+          "İmparator I. Konstantin, imparatorluğun siyasi birliğinin dini birlikten geçtiğini düşünerek 325 yılında Bithynia bölgesindeki İznik'te (Nicaea) piskoposları genel bir konsile davet etmiştir."
+        ]
+      },
+      {
+        heading: "Teolojik Tartışmalar ve Alınan Kararlar",
+        paragraphs: [
+          "Konsilde Ariusçu çizgiye karşı İskenderiye Piskoposu Aleksandros ve diyakoz Athanasius'un savunduğu görüş kabul edilmiştir. Buna göre Oğul 'yaratılmış değil, doğurulmuştur' ve Baba ile 'aynı özden'dir (Yunanca: Homoousios). Bu formülasyonla İznik İman İkrarı (Credo) kaleme alınmış ve Ariusçuluk mahkûm edilmiştir.",
+          "Ayrıca Paskalya bayramının Yahudi Fısıh takviminden bağımsız olarak tüm kiliselerde ortak bir pazar günü kutlanması kararlaştırılmış ve kilise idaresine dair 20 kanon (kural) kabul edilmiştir."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "Oğul'un (Mesih'in) Baba ile aynı özden (Homoousios) oluşu ve Ariusçuluğun reddi",
+      decision: "İznik İman İkrarı kabul edildi; Arius ve eserleri aforoz edildi; Paskalya günü birleştirildi.",
+      impact: "Klasik Teslis (Üçleme) doktrininin ilk evrensel itikat metni oluşturuldu."
+    },
+    questions: [
+      {
+        q: "325 yılında toplanan I. İznik Konsili'nin en temel toplanma sebebi hangi teolojik tartışmadır?",
+        options: [
+          "Arius'un Oğul'u (İsa'yı) yaratılmış bir varlık sayarak Baba ile aynı özden olmadığını savunması",
+          "İkonaların kiliselerden tamamen kaldırılması meselesi",
+          "Papalık makamının Roma'dan Kudüs'e taşınması talebi"
+        ],
+        correct: 0
+      },
+      {
+        q: "I. İznik Konsili'nde Oğul'un Baba ile 'aynı özden' olduğunu ifade etmek için iman ikrarına eklenen kilit kavram hangisidir?",
+        options: [
+          "Theotokos",
+          "Homoousios",
+          "Sola Scriptura"
+        ],
+        correct: 1
+      },
+      {
+        q: "I. İznik Konsili ibadet takvimiyle ilgili hangi kararı almıştır?",
+        options: [
+          "Paskalya bayramının tüm kiliselerde ortak bir pazar günü kutlanmasını",
+          "Vaftiz töreninin yalnızca 50 yaşından sonra yapılmasını",
+          "Pazar ayinlerinin kaldırılmasını"
+        ],
+        correct: 0
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: "I. İstanbul Konsili",
+    modernCity: "İstanbul (Türkiye)",
+    year: "MS 381",
+    emperor: "İmparator I. Theodosius",
+    icon: "🕌",
+    seal: "ΑΩ",
+    x: 29, y: 27,
+    overview: "İznik Konsili'nden sonra devam eden Ariusçu kalıntıları ve Kutsal Ruh'un ilahiliğini inkâr eden Makedonyalılar (Pneumatomachoi) akımını sonlandırmak amacıyla İstanbul'da toplanan ikinci genel konsildir.",
+    longText: [
+      {
+        heading: "Tarihî Arka Plan ve Kutsal Ruh Tartışması",
+        paragraphs: [
+          "325 İznik Konsili Oğul'un ilahiliğini tanımlamış, ancak Kutsal Ruh hakkında kısa bir ifadeyle yetinmişti. Bu boşluktan yararlanan İstanbul eski piskoposu Makedonios ve takipçileri (Ruh Karşıtları / Pneumatomachoi), Kutsal Ruh'un ilahi bir şahıs değil, yaratılmış bir güç olduğunu savunmaya başladılar.",
+          "İmparator I. Theodosius, Hristiyanlığı imparatorluğun resmi dini hâline getirme sürecinde itikadi birliği tamamlamak için 381 yılında Konstantinopolis'te (İstanbul) 150 piskoposun katıldığı genel konsili topladı."
+        ]
+      },
+      {
+        heading: "İznik-İstanbul İman İkrarı ve İdari Kararlar",
+        paragraphs: [
+          "Konsil, Kutsal Ruh'un Baba ve Oğul ile birlikte tapınılan ve yüceltilen ilahi bir uknum (şahıs) olduğunu ilan ederek Teslis doktrinini üçlü yapısıyla kesinleştirdi. Böylece tarihe 'İznik-İstanbul İman İkrarı' olarak geçen metin ortaya çıktı.",
+          "Konsilin 3. kanonunda ise Konstantinopolis piskoposunun, 'Yeni Roma' olması sebebiyle Roma piskoposundan hemen sonra gelen şeref önceliğine sahip olduğu karara bağlandı; bu madde ileride Roma ile İstanbul arasında yaşanacak yetki rekabetinin temelini attı."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "Kutsal Ruh'un ilahiliğinin tasdiki ve Teslis formülünün tamamlanması",
+      decision: "Makedonyalılar mahkûm edildi; İznik-İstanbul İman İkrarı son hâlini aldı; İstanbul'a Roma'dan sonra şeref önceliği verildi.",
+      impact: "Baba, Oğul ve Kutsal Ruh'tan oluşan klasik Teslis akidesi tam anlamıyla sistemleşti."
+    },
+    questions: [
+      {
+        q: "381 I. İstanbul Konsili'nde hangi grup ve görüş mahkûm edilmiştir?",
+        options: [
+          "Kutsal Ruh'un ilahiliğini reddeden Makedonyalılar (Pneumatomachoi)",
+          "Kutsal Kitap'ın çevrilmesini savunan Reformcular",
+          "Manastır hayatını kuran Keşişler"
+        ],
+        correct: 0
+      },
+      {
+        q: "I. İstanbul Konsili'nin 3. kanonu İstanbul (Konstantinopolis) Kilisesi'ne hangi statüyü tanımıştır?",
+        options: [
+          "Yeni Roma olması nedeniyle Roma'dan hemen sonra gelen şeref önceliğini",
+          "Tüm Batı kiliselerinin vergilerini toplama yetkisini",
+          "Papa seçimlerini iptal etme hakkını"
+        ],
+        correct: 0
+      },
+      {
+        q: "I. İstanbul Konsili sonucunda Teslis (Üçleme) inancında hangi temel unsur kesinleşmiştir?",
+        options: [
+          "Kutsal Ruh'un da Baba ve Oğul ile aynı ilahi öze sahip olduğu",
+          "Teslis inancının yalnızca iki unsurdan oluştuğu",
+          "İman ikrarının tamamen kaldırıldığı"
+        ],
+        correct: 0
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: "Efes Konsili",
+    modernCity: "Selçuk / İzmir (Türkiye)",
+    year: "MS 431",
+    emperor: "İmparator II. Theodosius",
+    icon: "🏺",
+    seal: "𓆟",
+    x: 23, y: 63,
+    overview: "İsa Mesih'teki ilahi ve insani yönlerin birliği ile Hz. Meryem'e 'Theotokos' (Tanrı Doğuran) denilip denilemeyeceği tartışması üzerine toplanan üçüncü ekümenik konsildir.",
+    longText: [
+      {
+        heading: "Antakya ve İskenderiye Ekollerinin Çatışması",
+        paragraphs: [
+          "Teslis tartışmalarının ardından 5. yüzyılda Kristoloji (İsa Mesih'in tabiatı) tartışmaları başladı. Antakya ekolünden yetişen İstanbul Patriği Nestorius, Hz. Meryem'in İsa'nın yalnızca insani yönünü doğurduğunu savunarak Meryem için 'Theotokos' (Tanrı Doğuran) yerine 'Christotokos' (Mesih Doğuran) unvanının kullanılmasını istedi.",
+          "İskenderiye Patriği Cyril ise İsa'daki ilahi ve insani yönlerin birbirinden ayrılamayacağını, Meryem'in doğurduğu kişinin bizzat Kelâm (Logos) olduğunu belirterek Nestorius'a şiddetle karşı çıktı."
+        ]
+      },
+      {
+        heading: "Konsil Kararları ve Nasturi Ayrışması",
+        paragraphs: [
+          "İmparator II. Theodosius'un emriyle 431 yılında Efes'te toplanan konsilde İskenderiyeli Cyril'in tezi benimsendi. Hz. Meryem için 'Theotokos' unvanı resmen onaylandı ve Nestorius görevden alınarak aforoz edildi.",
+          "Bu kararın ardından Nestorius'un görüşlerini benimseyen Doğu Süryani / Nasturi kiliseleri ana gövdeden ayrılarak İran ve Mezopotamya coğrafyasında bağımsız bir kilise geleneği oluşturdu."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "Hz. Meryem'in 'Theotokos' unvanı ve Nestorius'un Kristoloji yaklaşımı",
+      decision: "Theotokos unvanı onaylandı; Nestorius aforoz edildi; Pelagiusçuluk da reddedildi.",
+      impact: "Hristiyanlık tarihindeki ilk büyük kurumsal mezhep ayrışmalarından biri olan Nasturi (Doğu Süryani) ayrışması gerçekleşti."
+    },
+    questions: [
+      {
+        q: "431 Efes Konsili'nde İstanbul Patriği Nestorius'un karşı çıktığı ve konsilin onayladığı unvan hangisidir?",
+        options: [
+          "Theotokos (Tanrı Doğuran)",
+          "Pontifex Maximus",
+          "Ekümenik Patrik"
+        ],
+        correct: 0
+      },
+      {
+        q: "Efes Konsili'ndeki tartışmalar hangi iki kadim teoloji ekolü arasındaki yaklaşım farkını yansıtır?",
+        options: [
+          "Antakya Ekolü ile İskenderiye Ekolü",
+          "Roma Ekolü ile Wittenberg Ekolü",
+          "Cenevre Ekolü ile Atina Ekolü"
+        ],
+        correct: 0
+      },
+      {
+        q: "Efes Konsili kararlarının ardından ana kiliseden ayrılan topluluk hangisidir?",
+        options: [
+          "Nasturi (Doğu Süryani) Kilisesi",
+          "Protestan Lüteryen Kilisesi",
+          "Anglikan Kilisesi"
+        ],
+        correct: 0
+      }
+    ]
+  },
+  {
+    id: 4,
+    name: "Kadıköy Konsili",
+    modernCity: "Kadıköy / İstanbul (Türkiye)",
+    year: "MS 451",
+    emperor: "İmparator Markianos",
+    icon: "⚓",
+    seal: "✝",
+    x: 31, y: 29,
+    overview: "İsa Mesih'in tek bir şahısta iki tabiata (ilahi ve insani) sahip olduğunu ilan eden ve Doğu kiliselerinde derin bir kırılmaya yol açan dördüncü genel konsildir.",
+    longText: [
+      {
+        heading: "Monofizitizm Tartışması ve Kadıköy'e Giden Süreç",
+        paragraphs: [
+          "Nestorius'un ayrıştırıcı görüşüne tepki olarak İstanbul'daki başrahip Eutykhes, İsa'nın insani tabiatının ilahi tabiatı içinde eriyip tek bir tabiat (Monofizitizm) hâline geldiğini ileri sürdü. 449'da toplanan ve Roma tarafından 'Haydut Konsili' diye nitelendirilen toplantıda Eutykhes aklandıysa da bu durum büyük tepki topladı.",
+          "İmparator Markianos ve İmparatoriçe Pulcheria, kesin bir çözüm için 451 yılında Boğaz'ın Anadolu yakasındaki Kalkedon'da (Kadıköy) yaklaşık 500–600 piskoposun katılımıyla dördüncü genel konsili topladı."
+        ]
+      },
+      {
+        heading: "Kadıköy İman Formülü ve Oryantal Ortodokslar",
+        paragraphs: [
+          "Papa I. Leo'nun mektubu (Tomus) esas alınarak hazırlanan Kadıköy İman İkrarı'nda İsa Mesih'in tek bir şahısta 'karışmadan, değişmeden, bölünmeden ve ayrılmadan' iki tabiata (tam ilahi ve tam insani) sahip olduğu kabul edildi.",
+          "Bu iki tabiat (Diyofizit) formülünü kabul etmeyen Mısır (Kıpti), Suriye (Yakubi/Süryani) ve Ermeni kiliseleri Kadıköy kararlarını reddederek 'Oryantal Ortodoks' (Kadim Doğu Kiliseleri) adıyla ayrı bir çizgide ilerledi."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "İsa Mesih'te tek şahısta iki tabiat (Diyofizitizm) vs. tek tabiat (Monofizitizm)",
+      decision: "Eutykhes mahkûm edildi; 'karışmadan ve ayrılmadan iki tabiat' formülü kabul edildi.",
+      impact: "Kıpti, Süryani ve Ermeni kiliseleri Kadıköy Konsili'ni tanımayarak ayrıldı."
+    },
+    questions: [
+      {
+        q: "451 Kadıköy (Kalkedon) Konsili İsa Mesih'in tabiatı hakkında hangi formülü benimsemiştir?",
+        options: [
+          "Tek bir şahısta karışmadan, değişmeden, bölünmeden ve ayrılmadan iki tabiata (ilahi ve insani) sahip olduğu",
+          "Yalnızca tek bir ilahi tabiata sahip olduğu",
+          "İlahi tabiatının tamamen ortadan kalktığı"
+        ],
+        correct: 0
+      },
+      {
+        q: "Kadıköy Konsili'nde görüşleri mahkûm edilen İstanbul başrahibi kimdir?",
+        options: [
+          "Eutykhes",
+          "Martin Luther",
+          "Origenes"
+        ],
+        correct: 0
+      },
+      {
+        q: "Kadıköy Konsili kararlarını reddederek ayrılan kiliseler genel olarak hangi adla anılır?",
+        options: [
+          "Oryantal Ortodoks (Kıpti, Süryani, Ermeni) Kiliseleri",
+          "Kalvinist Kiliseler",
+          "Baptist Kiliseler"
+        ],
+        correct: 0
+      }
+    ]
+  },
+  {
+    id: 5,
+    name: "II. İstanbul Konsili",
+    modernCity: "İstanbul (Türkiye)",
+    year: "MS 553",
+    emperor: "İmparator I. Justinianus",
+    icon: "👑",
+    seal: "☧",
+    x: 28, y: 25,
+    overview: "Kadıköy Konsili'nden kopan Monofizit kiliseleri yeniden imparatorluk kilisesiyle uzlaştırmak amacıyla İmparator Justinianus tarafından toplanan beşinci ekümenik konsildir.",
+    longText: [
+      {
+        heading: "Üç Fasıl (Tria Kephalaia) Tartışması",
+        paragraphs: [
+          "Doğu Roma İmparatoru I. Justinianus, Mısır ve Suriye'deki Monofizit cemaatleri tekrar kazanmak için onların tepkisini çeken ve Antakya ekolüne yakın duran üç teoloğun (Mopsuestialı Theodoros, Kyrrhoslu Theodoretos ve Edessalı Ibas) yazılarını 'Üç Fasıl' adıyla mahkûm etmek istedi.",
+          "Batı kiliseleri ve Papa Vigilius ilk aşamada bunun Kadıköy Konsili'ni zayıflatacağı endişesiyle dirense de konsil 553 yılında İstanbul'da toplandı."
+        ]
+      },
+      {
+        heading: "Konsil Kararları ve Sonuçları",
+        paragraphs: [
+          "II. İstanbul Konsili, Kadıköy İman İkrarı'na bağlılığını teyit etmekle birlikte söz konusu 'Üç Fasıl' metinlerini ve aşırı Origenesçi yorumları aforoz etti.",
+          "Ancak bu uzlaşma girişimi Monofizit kiliseleri geri döndürmeye yetmedi; aksine Batı kiliseleriyle ilişkilerde geçici gerilimlere yol açtı."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "Monofizitlerle uzlaşma arayışı ve 'Üç Fasıl' metinlerinin mahkûmiyeti",
+      decision: "Mopsuestialı Theodoros ve diğer iki yazarın tartışmalı metinleri (Üç Fasıl) aforoz edildi.",
+      impact: "Kadıköy kararları İskenderiye teolojisi ışığında yeniden yorumlandı fakat Doğu'daki ayrılık giderilemedi."
+    },
+    questions: [
+      {
+        q: "553 II. İstanbul Konsili'ni toplayan Doğu Roma (Bizans) imparatoru kimdir?",
+        options: [
+          "I. Justinianus",
+          "I. Konstantin",
+          "Neron"
+        ],
+        correct: 0
+      },
+      {
+        q: "II. İstanbul Konsili'nin temel amacı neydi?",
+        options: [
+          "Kadıköy Konsili'nden ayrılan Monofizit kiliseleri uzlaştırmak için 'Üç Fasıl' metinlerini mahkûm etmek",
+          "İkonalara tapınmayı yasaklamak",
+          "Haçlı Seferlerini başlatmak"
+        ],
+        correct: 0
+      },
+      {
+        q: "II. İstanbul Konsili'nde mahkûm edilen üç yazarın tartışmalı metinlerine tarihte ne ad verilir?",
+        options: [
+          "Üç Fasıl (Tria Kephalaia)",
+          "Doksan Beş Tez",
+          "Milano Fermanı"
+        ],
+        correct: 0
+      }
+    ]
+  },
+  {
+    id: 6,
+    name: "III. İstanbul Konsili",
+    modernCity: "İstanbul (Türkiye)",
+    year: "MS 680–681",
+    emperor: "İmparator IV. Konstantinos",
+    icon: "📜",
+    seal: "ΑΩ",
+    x: 30, y: 23,
+    overview: "İsa Mesih'te tek bir irade mi (Monotelitizm) yoksa iki irade mi (Diyotelitizm) bulunduğu tartışmasını karara bağlayan altıncı genel konsildir.",
+    longText: [
+      {
+        heading: "Monotelitizm (Tek İrade) Akımının Ortaya Çıkışı",
+        paragraphs: [
+          "7. yüzyılda imparatorluk sınırlarındaki dini ayrılıkları kapatmak için yeni bir uzlaşma formülü denendi: İsa'nın iki tabiatı olduğu kabul edilse bile onda tek bir ilahi-insani irade ve fiil bulunduğu (Monotelitizm) öne sürüldü.",
+          "İtirafçı Maksimos ve Papa Martinus gibi teologlar, insani iradesi olmayan bir İsa'nın tam anlamıyla insan sayılamayacağını belirterek bu görüşe karşı çıktılar."
+        ]
+      },
+      {
+        heading: "İki İrade (Diyotelitizm) Kararı",
+        paragraphs: [
+          "İmparator IV. Konstantinos'un çağrısıyla 680–681 yıllarında İstanbul'da toplanan altıncı ekümenik konsil, Kadıköy çizgisini tamamlayarak İsa Mesih'te iki tabiata uygun olarak bölünmeden ve çatışmadan iki irade ve iki fiil (Diyotelitizm) bulunduğunu ilan etti.",
+          "Bu konsilde Monotelitizmi destekleyen eski din adamları (ve Papa Honorius'un mektupları) mahkûm edildi."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "İsa Mesih'te tek irade (Monotelitizm) vs. iki irade (Diyotelitizm) tartışması",
+      decision: "Monotelitizm reddedildi; İsa'da ilahi ve insani olmak üzere iki irade bulunduğu kabul edildi.",
+      impact: "Kadıköy Kristolojisi irade ve fiil boyutuyla tamamlandı."
+    },
+    questions: [
+      {
+        q: "680–681 III. İstanbul Konsili hangi görüşü reddederek İsa'da iki irade bulunduğunu ilan etmiştir?",
+        options: [
+          "Monotelitizm (İsa'da tek irade olduğu görüşü)",
+          "İkonoklazm (Tasvir kırıcılık)",
+          "Ariusçuluk"
+        ],
+        correct: 0
+      },
+      {
+        q: "III. İstanbul Konsili'nin Kristoloji açısından önemi nedir?",
+        options: [
+          "İsa'nın iki tabiatına paralel olarak iki irade ve iki fiile sahip olduğunu kesinleştirmesi",
+          "Vaftiz ayinini tamamen kaldırması",
+          "Latinceyi Doğu kiliselerinde zorunlu kılması"
+        ],
+        correct: 0
+      },
+      {
+        q: "III. İstanbul Konsili hangi yıllar arasında toplanmıştır?",
+        options: [
+          "MS 680–681",
+          "MS 325–326",
+          "MS 1517–1521"
+        ],
+        correct: 0
+      }
+    ]
+  },
+  {
+    id: 7,
+    name: "II. İznik Konsili",
+    modernCity: "İznik / Bursa (Türkiye)",
+    year: "MS 787",
+    emperor: "İmparatoriçe İrene",
+    icon: "🖼️",
+    seal: "✝",
+    x: 35, y: 38,
+    overview: "Hem Ortodoks hem Katolik kiliseleri tarafından ortak kabul edilen son genel konsildir; kiliselerdeki ikona (tasvir) tartışmalarını çözüme bağlamıştır.",
+    longText: [
+      {
+        heading: "İkonoklazm (Tasvir Kırıcılık) Krizi",
+        paragraphs: [
+          "8. yüzyılda İmparator III. Leon'un 726 yılındaki fermanıyla başlayan İkonoklazm döneminde, İsa, Meryem ve aziz tasvirlerinin putperestliğe yol açtığı gerekçesiyle kiliselerdeki ikonalar tahrip edilmiş ve ikona savunucuları baskı altına alınmıştır.",
+          "Şamlı Yuhanna (Ioannes Damaskenos) gibi teologlar, ikonalara gösterilen saygının ahşap veya boyaya değil, temsil ettiği kutsal şahsiyete yöneldiğini savunmuşlardır."
+        ]
+      },
+      {
+        heading: "İkonaların İadesi ve 7 Konsil Bütününün Tamamlanması",
+        paragraphs: [
+          "İmparatoriçe İrene'nin girişimiyle 787 yılında ilk genel konsilin yapıldığı İznik'te toplanan VII. Ekümenik Konsil, ikonaların kiliselere yeniden konulmasına karar verdi.",
+          "Konsil kararında Tanrı'ya mahsus mutlak tapınma (Latreia) ile ikonalara gösterilen hürmet ve saygı (Proskynesis) birbirinden net biçimde ayrıldı. Böylece Hristiyanlık tarihinin ilk yedi genel konsil halkası İznik'te başlayıp yine İznik'te tamamlanmış oldu."
+        ]
+      }
+    ],
+    detailedNotes: {
+      topic: "İkonoklazm (Tasvir Kırıcılık) krizinin sona erdirilmesi ve ikonalara saygı ilkesi",
+      decision: "İkonalara tapınma (Latreia) yasaklanırken saygı ve hürmet gösterilmesi (Proskynesis) meşru kabul edildi.",
+      impact: "Doğu (Ortodoks) ve Batı (Katolik) kiliselerinin ortak kabul ettiği 7 ekümenik konsil dizisi tamamlandı."
+    },
+    questions: [
+      {
+        q: "787 II. İznik Konsili hangi büyük krizi sona erdirmek için toplanmıştır?",
+        options: [
+          "İkonoklazm (Tasvir Kırıcılık) krizini",
+          "Endüljans satışlarını",
+          "Paskalya takvimi anlaşmazlığını"
+        ],
+        correct: 0
+      },
+      {
+        q: "II. İznik Konsili ikonalara yönelik tutumu nasıl ayırt etmiştir?",
+        options: [
+          "Tanrı'ya mahsus tapınma (Latreia) ile ikonalara gösterilen saygı/hürmeti (Proskynesis) birbirinden ayırmıştır",
+          "Tüm ikonaların yakılmasını emretmiştir",
+          "Sadece imparator resimlerinin kiliseye asılmasını istemiştir"
+        ],
+        correct: 0
+      },
+      {
+        q: "Hristiyanlık tarihinin ilk 7 ekümenik konsilinin ortak coğrafi özelliği nedir?",
+        options: [
+          "Tamamının bugünkü Türkiye (İznik, İstanbul, Efes, Kadıköy) sınırları içinde toplanmış olması",
+          "Tamamının İtalya yarımadasında toplanmış olması",
+          "Tamamının 16. yüzyılda yapılmış olması"
+        ],
+        correct: 0
+      }
+    ]
+  }
+];
+
+const state = {
+  unlockedLevel: 1,
+  completedIds: [],
+  xp: 0,
+  lives: 3,
+  activeCouncilId: null,
+  step: "read", // "read" | "quiz" | "done"
+  qIndex: 0,
+  selectedOpt: null,
+  wrongFeedback: false,
+  menuTab: "maps"
+};
+
+// LEVEL ATLAMA & HATA SESLERİ (Web Audio API — harici dosya gerektirmez)
+function playLevelUpSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // Do - Mi - Sol - Do akoru
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.11);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.11);
+      osc.stop(ctx.currentTime + i * 0.11 + 0.46);
+    });
+  } catch (e) {}
+}
+
+function playWrongSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(190, ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(135, ctx.currentTime + 0.25);
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.27);
+  } catch (e) {}
+}
+
+function renderTopStats() {
+  document.getElementById("ui-level").textContent = `${Math.min(state.unlockedLevel, 7)} / 7`;
+  document.getElementById("ui-xp").textContent = state.xp;
+  const hearts = "♥".repeat(state.lives) + "♡".repeat(3 - state.lives);
+  document.getElementById("ui-lives").textContent = hearts;
+  document.getElementById("ui-notes-num").textContent = state.completedIds.length;
+}
+
+function renderMap() {
+  const layer = document.getElementById("map-nodes-layer");
+  const routesSvg = document.getElementById("svg-routes");
+  const strip = document.getElementById("stops-strip");
+  const mapWrapper = document.getElementById("map-wrapper");
+  const finaleBox = document.getElementById("finale-box");
+
+  layer.innerHTML = "";
+  strip.innerHTML = "";
+
+  const allCompleted = state.completedIds.length === COUNCILS.length;
+  mapWrapper.classList.toggle("unified-finale", allCompleted);
+
+  if (allCompleted) {
+    document.getElementById("map-status-text").textContent =
+      "TEBRİKLER! 7 Ekümenik Konsil haritası tek bir bütünleşik medeniyet ve teoloji haritası olarak birleştirildi.";
+  }
+
+  // Rota çizgileri
+  let lines = "";
+  for (let i = 0; i < COUNCILS.length - 1; i++) {
+    const a = COUNCILS[i];
+    const b = COUNCILS[i + 1];
+    const x1 = a.x * 10;
+    const y1 = a.y * 5;
+    const x2 = b.x * 10;
+    const y2 = b.y * 5;
+    const active = state.completedIds.includes(a.id) || allCompleted;
+    lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+      stroke="${active ? '#f3d58d' : 'rgba(217,167,74,0.28)'}"
+      stroke-width="${allCompleted ? '3.5' : '2.5'}"
+      stroke-dasharray="${active ? 'none' : '6 6'}" />`;
+  }
+  if (allCompleted) {
+    // 7. seviyede tüm noktaları birbirine bağlayan birleşik altın halka
+    lines += `<ellipse cx="300" cy="195" rx="95" ry="135" fill="rgba(243,213,141,0.08)" stroke="#f3d58d" stroke-width="2" />`;
+  }
+  routesSvg.innerHTML = lines;
+
+  COUNCILS.forEach((c) => {
+    const isDone = state.completedIds.includes(c.id);
+    const isUnlocked = c.id <= state.unlockedLevel;
+    const cls = isDone ? "completed" : isUnlocked ? "unlocked" : "locked";
+
+    const btn = document.createElement("button");
+    btn.className = `council-node ${cls}`;
+    btn.style.left = `${c.x}%`;
+    btn.style.top = `${c.y}%`;
+    btn.disabled = !isUnlocked;
+    btn.innerHTML = `
+      <div class="node-medallion">
+        <span class="node-icon">${isDone ? c.seal : c.icon}</span>
+        <span class="node-num">${c.id}</span>
+      </div>
+      <div class="node-label">${c.name}</div>
+      <div class="node-year">${c.year}</div>
+    `;
+    btn.onclick = () => openCouncil(c.id);
+    layer.appendChild(btn);
+
+    const card = document.createElement("button");
+    card.className = `strip-card ${cls}`;
+    card.disabled = !isUnlocked;
+    card.innerHTML = `
+      <span>${c.icon} <strong>${c.id}.</strong> ${c.name}</span>
+      <span>${isDone ? "✓ Mühürlendi" : isUnlocked ? "Açık" : "🔒"}</span>
+    `;
+    card.onclick = () => openCouncil(c.id);
+    strip.appendChild(card);
+  });
+
+  if (allCompleted) {
+    finaleBox.innerHTML = `
+      <div class="finale-ribbon">
+        <div>
+          <strong style="color:var(--gold-light);font-size:15px;">☧ Bütünleşik 7 Konsil Haritası Tamamlandı!</strong>
+          <p style="font-size:12.5px;margin-top:4px;font-family:sans-serif;">
+            325 I. İznik Konsili'nden 787 II. İznik Konsili'ne kadar Anadolu ve Marmara havzasındaki tüm ekümenik konsil merkezleri tek bir harita üzerinde birleştirildi.
+          </p>
+        </div>
+        <button class="btn-action" onclick="switchTab('report')">Yolculuk Karnesini Gör →</button>
+      </div>
+    `;
+  } else {
+    finaleBox.innerHTML = "";
+  }
+}
+
+function openCouncil(id) {
+  const c = COUNCILS.find((item) => item.id === id);
+  if (!c || c.id > state.unlockedLevel) return;
+
+  state.activeCouncilId = id;
+  state.qIndex = 0;
+  state.selectedOpt = null;
+  state.wrongFeedback = false;
+  state.step = state.completedIds.includes(id) ? "done" : "read";
+
+  renderDrawer();
+  document.getElementById("drawer-backdrop").classList.add("open");
+}
+
+function closeDrawer() {
+  document.getElementById("drawer-backdrop").classList.remove("open");
+  state.activeCouncilId = null;
+}
+
+function startQuiz() {
+  if (state.lives <= 0) {
+    state.lives = 3;
+    renderTopStats();
+  }
+  state.step = "quiz";
+  state.qIndex = 0;
+  state.selectedOpt = null;
+  state.wrongFeedback = false;
+  renderDrawer();
+}
+
+function submitAnswer(idx) {
+  const c = COUNCILS.find((item) => item.id === state.activeCouncilId);
+  if (!c) return;
+  const currentQ = c.questions[state.qIndex];
+  state.selectedOpt = idx;
+
+  if (idx === currentQ.correct) {
+    state.wrongFeedback = false;
+    state.xp += 50;
+    renderTopStats();
+
+    setTimeout(() => {
+      if (state.qIndex + 1 < c.questions.length) {
+        state.qIndex += 1;
+        state.selectedOpt = null;
+        renderDrawer();
+      } else {
+        // Seviye tamamlandı!
+        if (!state.completedIds.includes(c.id)) {
+          state.completedIds.push(c.id);
+          state.xp += 100;
+          if (c.id === state.unlockedLevel && state.unlockedLevel < COUNCILS.length) {
+            state.unlockedLevel = c.id + 1;
+          }
+        }
+        playLevelUpSound();
+        state.step = "done";
+        renderTopStats();
+        renderMap();
+        renderDetailedNotes();
+        renderReport();
+        renderDrawer();
+      }
+    }, 550);
+  } else {
+    state.lives = Math.max(0, state.lives - 1);
+    state.wrongFeedback = true;
+    playWrongSound();
+    renderTopStats();
+  }
+  renderDrawer();
+}
+
+function resetAttempt() {
+  state.lives = 3;
+  state.qIndex = 0;
+  state.selectedOpt = null;
+  state.wrongFeedback = false;
+  state.step = "read";
+  renderTopStats();
+  renderDrawer();
+}
+
+function renderDrawer() {
+  const c = COUNCILS.find((item) => item.id === state.activeCouncilId);
+  if (!c) return;
+  const drawer = document.getElementById("parchment-drawer");
+
+  const headerHtml = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;font-weight:800;color:var(--imperial-crimson);font-family:sans-serif;text-transform:uppercase;">
+        Seviye ${c.id} / 7 • ${c.year}
+      </span>
+      <button class="btn-secondary" onclick="closeDrawer()">✕ Kapat</button>
+    </div>
+
+    <div class="city-hero">
+      <div class="city-emblem-box">${c.icon}</div>
+      <div>
+        <div style="font-size:20px;font-weight:bold;">${c.name}</div>
+        <div style="font-size:12.5px;color:#f3d58d;font-family:sans-serif;margin-top:2px;">
+          📍 Günümüz Konumu: ${c.modernCity}
+        </div>
+        <div style="font-size:12px;color:#e6d7b9;font-family:sans-serif;margin-top:2px;">
+          👑 Dönem Hükümdarı: ${c.emperor}
+        </div>
+      </div>
+    </div>
+  `;
+
+  let bodyHtml = "";
+
+  if (state.lives === 0 && state.step === "quiz") {
+    bodyHtml = `
+      <div class="quiz-box" style="border-color:#b8322a;background:#fff0ef;">
+        <div class="quiz-progress">3 Yanlış Hakkınız Doldu</div>
+        <p style="font-size:14px;line-height:1.55;margin-bottom:12px;">
+          Bu seviyede en fazla 3 yanlış yapma hakkınız bulunuyordu. Konsil metnini tekrar okuyarak haklarınızı yenileyip soruları yeniden yanıtlayabilirsiniz.
+        </p>
+        <button class="btn-action" onclick="resetAttempt()">Metne Dön ve Hakları Yenile (♥♥♥)</button>
+      </div>
+    `;
+  } else if (state.step === "read") {
+    bodyHtml = `
+      <div class="long-article">
+        <p style="font-weight:600;color:#3d1d2d;">${c.overview}</p>
+        ${c.longText
+          .map(
+            (sec) => `
+            <h4>${sec.heading}</h4>
+            ${sec.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+          `
+          )
+          .join("")}
+      </div>
+      <button class="btn-action" onclick="startQuiz()">Okumayı Tamamladım • 3 Soruluk Seviye Sınavına Geç →</button>
+    `;
+  } else if (state.step === "quiz") {
+    const qObj = c.questions[state.qIndex];
+    bodyHtml = `
+      <div class="quiz-box">
+        <div class="quiz-progress">Soru ${state.qIndex + 1} / ${c.questions.length} • Kalan Hak: ${"♥".repeat(state.lives)}</div>
+        <div class="quiz-q">${qObj.q}</div>
+        ${qObj.options
+          .map((opt, idx) => {
+            let cls = "opt-btn";
+            if (state.selectedOpt === idx) {
+              cls += idx === qObj.correct ? " correct" : " wrong";
+            }
+            return `<button class="${cls}" onclick="submitAnswer(${idx})">${opt}</button>`;
+          })
+          .join("")}
+        ${
+          state.wrongFeedback
+            ? `<div style="color:#b8322a;font-size:13px;font-weight:bold;margin-top:6px;">
+                Yanlış cevap! Bir yanlış hakkınız eksildi. Tekrar deneyebilir veya metne göz atabilirsiniz.
+               </div>`
+            : ""
+        }
+      </div>
+      <button class="btn-secondary" onclick="state.step='read';renderDrawer();">← Konsil Metnine Tekrar Bak</button>
+    `;
+  } else {
+    const nextC = COUNCILS.find((item) => item.id === c.id + 1);
+    bodyHtml = `
+      <div style="background:#e3f3ef;border:1.5px solid #1c756a;border-radius:14px;padding:15px;font-family:sans-serif;">
+        <div style="font-size:16px;font-weight:800;color:#14574e;margin-bottom:6px;">
+          ${c.seal} Seviye ${c.id} Başarıyla Tamamlandı! (${c.name} Mührü Kazanıldı)
+        </div>
+        <p style="font-size:13.5px;line-height:1.55;">
+          <strong>Temel Konu:</strong> ${c.detailedNotes.topic}<br/>
+          <strong>Konsil Kararı:</strong> ${c.detailedNotes.decision}<br/>
+          <strong>Tarihî Sonuç:</strong> ${c.detailedNotes.impact}
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        ${
+          nextC
+            ? `<button class="btn-action" onclick="openCouncil(${nextC.id})">Sonraki Seviye: ${nextC.name} (${nextC.year}) →</button>`
+            : `<button class="btn-action" onclick="closeDrawer();switchTab('map');">Tüm 7 Konsil Tamamlandı • Birleşik Haritayı Gör →</button>`
+        }
+        <button class="btn-secondary" onclick="state.step='read';renderDrawer();">Metni Yeniden Oku</button>
+      </div>
+    `;
+  }
+
+  drawer.innerHTML = headerHtml + bodyHtml;
+}
+
+function renderDetailedNotes() {
+  const list = document.getElementById("detailed-notes-list");
+  list.innerHTML = COUNCILS.map((c) => {
+    const unlocked = c.id <= state.unlockedLevel;
+    return `
+      <div class="detail-note-card" style="opacity:${unlocked ? '1' : '0.55'};">
+        <h3>${c.icon} ${c.id}. ${c.name} (${c.year}) ${state.completedIds.includes(c.id) ? "✅" : ""}</h3>
+        <div class="detail-note-grid">
+          <div class="meta-tag"><strong>Günümüz Yeri:</strong> ${c.modernCity}</div>
+          <div class="meta-tag"><strong>İmparator:</strong> ${c.emperor}</div>
+        </div>
+        <p style="font-size:13.5px;margin-bottom:8px;"><strong>Temel Tartışma:</strong> ${c.detailedNotes.topic}</p>
+        <p style="font-size:13.5px;margin-bottom:8px;"><strong>Alınan Kararlar:</strong> ${c.detailedNotes.decision}</p>
+        <p style="font-size:13.5px;color:#f3d58d;"><strong>Mezhepsel &amp; Teolojik Etki:</strong> ${c.detailedNotes.impact}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReport() {
+  const card = document.getElementById("report-card");
+  const summaryLines = COUNCILS.map(
+    (c) =>
+      `${c.id}. ${c.name} (${c.year} - ${c.modernCity}) [${state.completedIds.includes(c.id) ? "Tamamlandı" : "Açık/Beklemede"}]: ${c.detailedNotes.decision}`
+  ).join("\n");
+
+  card.innerHTML = `
+    <p style="font-size:14px;margin-bottom:10px;">
+      <strong>Tamamlanan Konsil:</strong> ${state.completedIds.length} / 7 &nbsp;|&nbsp;
+      <strong>Toplam Puan:</strong> ${state.xp} &nbsp;|&nbsp;
+      <strong>Kalan Yanlış Hakkı:</strong> ${state.lives} / 3
+    </p>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+      Kaynak: Prof. Dr. Mehmet Aydın, <em>Hristiyan Genel Konsilleri ve II. Vatikan Konsili</em>, Selçuk Üniversitesi İlahiyat Fakültesi Yayınları, Konya 1991.
+    </p>
+    <button class="btn-action" onclick="navigator.clipboard.writeText(document.getElementById('copy-area').innerText);this.textContent='✓ Özet Kopyalandı';">
+      Tüm 7 Konsil Özetini Kopyala
+    </button>
+    <pre id="copy-area" style="margin-top:12px;white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:rgba(0,0,0,0.28);padding:12px;border-radius:10px;">${summaryLines}</pre>
+  `;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+  document.getElementById(`view-${tab}`).classList.add("active");
+  document.getElementById(`tab-${tab}`).classList.add("active");
+  if (tab === "notes") renderDetailedNotes();
+  if (tab === "report") renderReport();
+}
+
+// SAĞ ÜST HAMBURGER MENÜ FONKSİYONLARI
+function toggleMenu(open) {
+  document.getElementById("menu-overlay").classList.toggle("open", open);
+  if (open) setMenuSection(state.menuTab);
+}
+
+function setMenuSection(sec) {
+  state.menuTab = sec;
+  ["maps", "councils", "info", "contact"].forEach((k) => {
+    document.getElementById(`mbtn-${k}`).classList.toggle("active", k === sec);
+  });
+
+  const body = document.getElementById("menu-section-body");
+  if (sec === "maps") {
+    body.innerHTML = `
+      <div class="menu-content-card">
+        <h4 style="color:var(--gold-light);margin-bottom:8px;">🗺️ Hristiyan Konsilleri Coğrafi Harita Rehberi</h4>
+        <p style="margin-bottom:10px;">
+          Hristiyanlık tarihinin ilk yedi ekümenik konsilinin tamamı bugünkü <strong>Türkiye</strong> sınırları içinde yer alan dört tarihî merkezde toplanmıştır:
+        </p>
+        <ul style="padding-left:18px;line-height:1.75;">
+          <li><strong>İznik (Nicaea — Bursa):</strong> I. İznik Konsili (325) ve II. İznik Konsili (787)</li>
+          <li><strong>İstanbul (Konstantinopolis):</strong> I. İstanbul (381), II. İstanbul (553) ve III. İstanbul (680–681) Konsilleri</li>
+          <li><strong>Efes (Selçuk — İzmir):</strong> Efes Konsili (431)</li>
+          <li><strong>Kadıköy (Kalkedon — İstanbul):</strong> Kadıköy Konsili (451)</li>
+        </ul>
+        <p style="margin-top:10px;color:var(--gold-light);">
+          7 seviyenin tamamını geçtiğinizde ana ekrandaki harita tüm bu merkezleri tek bir birleşik imparatorluk ve konsil haritası olarak birleştirir.
+        </p>
+      </div>
+    `;
+  } else if (sec === "councils") {
+    body.innerHTML = COUNCILS.map(
+      (c) => `
+      <div class="menu-content-card" style="margin-bottom:10px;">
+        <div style="color:var(--gold-light);font-weight:bold;">${c.icon} ${c.id}. ${c.name} (${c.year})</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">${c.modernCity} • ${c.emperor}</div>
+        <div>${c.overview}</div>
+      </div>
+    `
+    ).join("");
+  } else if (sec === "info") {
+    body.innerHTML = `
+      <div class="menu-content-card">
+        <h4 style="color:var(--gold-light);margin-bottom:8px;">ℹ️ Proje ve Kaynak Bilgisi</h4>
+        <p style="margin-bottom:10px;">
+          Bu interaktif eğitim uygulaması ve konsil atlası, <strong>Esmanur Karaca</strong> tarafından hazırlanmıştır.
+        </p>
+        <p style="margin-bottom:10px;">
+          Uygulamadaki 7 Ekümenik Konsil tasnifi, tarihî arka plan ve teolojik çerçeve <strong>Prof. Dr. Mehmet Aydın</strong>'ın <em>"Hristiyan Genel Konsilleri ve II. Vatikan Konsili"</em> (Selçuk Üniversitesi İlahiyat Fakültesi Yayınları, Konya 1991) adlı eserinden yararlanılarak oluşturulmuştur.
+        </p>
+        <p style="font-size:12px;color:var(--text-muted);">
+          Sürüm: 7 Ekümenik Konsil Özel Edisyonu
+        </p>
+      </div>
+    `;
+  } else if (sec === "contact") {
+    body.innerHTML = `
+      <div class="menu-content-card">
+        <h4 style="color:var(--gold-light);margin-bottom:8px;">✉️ İletişim</h4>
+        <p style="margin-bottom:10px;">
+          Çalışma, içerik önerileri veya akademik geri bildirimler için doğrudan iletişime geçebilirsiniz:
+        </p>
+        <div style="background:rgba(0,0,0,0.3);padding:12px;border-radius:10px;border:1px solid var(--gold);">
+          <strong>Hazırlayan:</strong> Esmanur Karaca<br/>
+          <strong>E-posta:</strong> <a href="mailto:esmanurkaraca896@gmail.com" style="color:var(--gold-light);">esmanurkaraca896@gmail.com</a>
+        </div>
+      </div>
+    `;
+  }
+}
+
+renderTopStats();
+renderMap();
+renderDetailedNotes();
+renderReport();
+</script>
+</body>
+</html>
